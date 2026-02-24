@@ -1,0 +1,249 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>Benjamin Stutzke and Amelia Becher: Math 461, Section 0121, November 18th 2019</title><meta name="generator" content="MATLAB 9.5"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2019-11-18"><meta name="DC.source" content="pr4.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h1>Benjamin Stutzke and Amelia Becher: Math 461, Section 0121, November 18th 2019</h1><!--introduction--><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#1">Problem #1</a></li><li><a href="#3">Problem #2</a></li><li><a href="#5">Problem #3:</a></li><li><a href="#8">Problem #4:</a></li><li><a href="#10">Problem #5:</a></li></ul></div><h2 id="1">Problem #1</h2><pre class="codeinput">X = [4 0 1 7 8 4 4 8 4;
+     2 2 0 0 2 2 8 3 3;];
+
+A1 = [1 2;
+      0 1;];
+
+A2 = [0 1;
+      1 0;];
+
+figure(1)
+hold <span class="string">on</span>
+plot(X(1,:), X(2,:));
+
+Y = A1*X;
+plot(Y(1,:), Y(2,:));
+
+figure(2)
+hold <span class="string">on</span>
+plot(X(1,:), X(2,:));
+
+Y = A2*X;
+plot(Y(1,:), Y(2,:));
+</pre><img vspace="5" hspace="5" src="pr4_01.png" alt=""> <img vspace="5" hspace="5" src="pr4_02.png" alt=""> <p>Transformation T2 mirrors the sailboat around the line y=x</p><pre class="codeinput">figure(3)
+hold <span class="string">on</span>
+plot(X(1,:), X(2,:));
+
+B = [1/2  0;
+      0  1/2;];
+Y = B*X;
+plot(Y(1,:), Y(2,:));
+</pre><img vspace="5" hspace="5" src="pr4_03.png" alt=""> <img vspace="5" hspace="5" src="pr4_04.png" alt=""> <h2 id="3">Problem #2</h2><pre class="codeinput">C = [1 -1;
+     1  1;];
+
+figure(4)
+hold <span class="string">on</span>
+plot(X(1,:), X(2,:));
+
+Y = C*X;
+plot(Y(1,:), Y(2,:));
+
+Y = C*Y;
+plot(Y(1,:), Y(2,:));
+
+Y = C*Y;
+plot(Y(1,:), Y(2,:));
+
+Y = C*Y;
+plot(Y(1,:), Y(2,:));
+</pre><img vspace="5" hspace="5" src="pr4_05.png" alt=""> <img vspace="5" hspace="5" src="pr4_06.png" alt=""> <p>The transformation causes the figure to be rotated 45 degrees counter-clockwise about the origin and scaled up slightly</p><h2 id="5">Problem #3:</h2><pre class="codeinput">A=[4,-2,5,-5;-9,7,-8,0;-6,4,5,3;5,-3,8,-4];
+augA=[A,zeros(4,1)];
+rref(augA)
+</pre><pre class="codeoutput">
+ans =
+
+    1.0000         0         0   -3.5000         0
+         0    1.0000         0   -4.5000         0
+         0         0    1.0000         0         0
+         0         0         0         0         0
+
+</pre><p>The matrix A of the transoformation T has a nontrivial solution for a T(x)=0. Thus, T is not one-to-one.</p><p>In the solution matrix, x4 is a free variable. If we set x4=s, then x1=3.5s, x2=4.5s, and x3=0. x= s*[3.5;4.5;0;1]</p><h2 id="8">Problem #4:</h2><p>Since there are 4 coefficients, there will be 4 rows in this matrix.</p><pre class="codeinput">syms <span class="string">t</span>; t=0; X0=[t, sin(t), cos(2*t), sin(t)*cos(t),0;];
+t=1;X1=[t, sin(t), cos(2*t), sin(t)*cos(t), 0];
+t=2;X2=[t, sin(t), cos(2*t), sin(t)*cos(t), 0];
+t=3;X3=[t, sin(t), cos(2*t), sin(t)*cos(t), 0];
+X=[X0;X1;X2;X3];
+rref(X)
+</pre><pre class="codeoutput">
+ans =
+
+     1     0     0     0     0
+     0     1     0     0     0
+     0     0     1     0     0
+     0     0     0     1     0
+
+</pre><img vspace="5" hspace="5" src="pr4_07.png" alt=""> <p>The reduced row echelon form of the augmented matrix clearly shows that there is no non-trivial solution when this set of functions is set equal to zero. This implies that ci must be zero and that the set of functions is linearly independent.</p><h2 id="10">Problem #5:</h2><p>X will be a matrix of the system of equations.</p><pre class="codeinput">X=[3,7,0,0,0;5,1,0,-2,0;0,1,-2,0,0;1,16,-6,2,0];
+rref(X)
+</pre><pre class="codeoutput">
+ans =
+
+    1.0000         0         0   -0.4375         0
+         0    1.0000         0    0.1875         0
+         0         0    1.0000    0.0938         0
+         0         0         0         0         0
+
+</pre><p>The set of polynomials has a non-trivial solution when set equal to a zero vector, meaning that it is not linearly independent and thus cannot be a basis for P3&reg;.</p><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2018b</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%% Benjamin Stutzke and Amelia Becher: Math 461, Section 0121, November 18th 2019
+%% Problem #1
+X = [4 0 1 7 8 4 4 8 4;
+     2 2 0 0 2 2 8 3 3;];
+
+A1 = [1 2;
+      0 1;];
+
+A2 = [0 1;
+      1 0;];
+
+figure(1)
+hold on
+plot(X(1,:), X(2,:));
+
+Y = A1*X;
+plot(Y(1,:), Y(2,:));
+
+figure(2)
+hold on
+plot(X(1,:), X(2,:));
+
+Y = A2*X;
+plot(Y(1,:), Y(2,:));
+%%
+% Transformation T2 mirrors the sailboat around the line y=x
+
+figure(3)
+hold on
+plot(X(1,:), X(2,:));
+
+B = [1/2  0;
+      0  1/2;];
+Y = B*X;
+plot(Y(1,:), Y(2,:));
+
+%% Problem #2
+C = [1 -1;
+     1  1;];
+ 
+figure(4)
+hold on
+plot(X(1,:), X(2,:));
+
+Y = C*X;
+plot(Y(1,:), Y(2,:));
+
+Y = C*Y;
+plot(Y(1,:), Y(2,:));
+
+Y = C*Y;
+plot(Y(1,:), Y(2,:));
+
+Y = C*Y;
+plot(Y(1,:), Y(2,:));
+%%
+% The transformation causes the figure to be rotated 45 degrees counter-clockwise
+% about the origin and scaled up slightly
+
+%% Problem #3:
+A=[4,-2,5,-5;-9,7,-8,0;-6,4,5,3;5,-3,8,-4];
+augA=[A,zeros(4,1)];
+rref(augA)
+%%
+% The matrix A of the transoformation T has a nontrivial solution for a 
+% T(x)=0. Thus, T is not one-to-one. 
+%%
+% In the solution matrix, x4 is a free variable. If we set x4=s, then
+% x1=3.5s, x2=4.5s, and x3=0. 
+% x= s*[3.5;4.5;0;1]
+
+%% Problem #4:
+% Since there are 4 coefficients, there will be 4 rows in this matrix.
+syms t; t=0; X0=[t, sin(t), cos(2*t), sin(t)*cos(t),0;];
+t=1;X1=[t, sin(t), cos(2*t), sin(t)*cos(t), 0];
+t=2;X2=[t, sin(t), cos(2*t), sin(t)*cos(t), 0];
+t=3;X3=[t, sin(t), cos(2*t), sin(t)*cos(t), 0];
+X=[X0;X1;X2;X3];
+rref(X)
+%%
+% The reduced row echelon form of the augmented matrix clearly shows that
+% there is no non-trivial solution when this set of functions is set equal
+% to zero. This implies that ci must be zero and that the set of functions
+% is linearly independent. 
+
+%% Problem #5:
+% X will be a matrix of the system of equations.
+X=[3,7,0,0,0;5,1,0,-2,0;0,1,-2,0,0;1,16,-6,2,0];
+rref(X)
+%% 
+% The set of polynomials has a non-trivial solution when set equal to a
+% zero vector, meaning that it is not linearly independent and thus cannot
+% be a basis for P3(R).
+
+##### SOURCE END #####
+--></body></html>

@@ -1,0 +1,554 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>Benjamin Stutzke and Amelia Becher: Math 461, Section 0121, December 9th 2019</title><meta name="generator" content="MATLAB 9.5"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2019-12-09"><meta name="DC.source" content="project5.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h1>Benjamin Stutzke and Amelia Becher: Math 461, Section 0121, December 9th 2019</h1><!--introduction--><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#1">Problem #1:</a></li><li><a href="#3">Problem #2:</a></li><li><a href="#4">Problem #3:</a></li><li><a href="#6">Problem #4:</a></li><li><a href="#13">Problem #5:</a></li><li><a href="#16">Problem #6:</a></li></ul></div><h2 id="1">Problem #1:</h2><pre class="codeinput">A= randi([1,10],6,6);
+polynomial=poly(A)
+function_roots= roots(poly(A))
+product=prod(function_roots)
+determinant=det(A)
+Check_1= max(max(abs(determinant-product)))
+</pre><pre class="codeoutput">
+polynomial =
+
+   1.0e+04 *
+
+    0.0001   -0.0039    0.0239   -0.0066    0.1525    0.8848   -1.6743
+
+
+function_roots =
+
+  31.3969 + 0.0000i
+   8.6467 + 0.0000i
+   0.2299 + 3.7760i
+   0.2299 - 3.7760i
+  -2.9595 + 0.0000i
+   1.4562 + 0.0000i
+
+
+product =
+
+  -1.6743e+04
+
+
+determinant =
+
+  -1.6743e+04
+
+
+Check_1 =
+
+   6.9122e-11
+
+</pre><p>Since the check is very close to zero, we can say that the roots of the characteristic polynomial of A and the determinant of A are the same.</p><h2 id="3">Problem #2:</h2><pre class="codeinput">A=[-6,4,0,9;-3,0,1,6;-1,-2,1,0;-4,4,0,7];
+B=eig(A);
+E1=null(A-B(1)*eye(4));
+E2=null(A-B(2)*eye(4));
+Emult=null(A-B(3)*eye(4));
+E3=Emult(:,1);
+E4=Emult(:,2);
+P=[E1,E2,E3,E4]
+D=inv(P)*A*P
+Check_2= max(max(abs(P*D*inv(P)-A)))
+</pre><pre class="codeoutput">
+P =
+
+   -0.6325   -0.2626    0.6739    0.5570
+   -0.3162    0.1313   -0.5073    0.5932
+    0.3162    0.9191   -0.1135    0.5811
+   -0.6325   -0.2626    0.5250   -0.0161
+
+
+D =
+
+    5.0000   -0.0000   -0.0000    0.0000
+    0.0000    1.0000   -0.0000    0.0000
+   -0.0000    0.0000   -2.0000         0
+   -0.0000    0.0000         0   -2.0000
+
+
+Check_2 =
+
+   1.7764e-15
+
+</pre><h2 id="4">Problem #3:</h2><pre class="codeinput">T=[15,-66,-44,-33;0,13,21,-15;1,-15,-21,12;2,-18,-22,8];
+G=eig(T);
+Vmult=null((T-G(2)*eye(4)));
+V1=Vmult(:,1)
+V2=Vmult(:,2)
+V3=null((T-G(1)*eye(4)))
+V4=null((T-G(3)*eye(4)))
+P=[V1,V2,V3,V4];
+TB=inv(P)*T*P
+</pre><pre class="codeoutput">
+V1 =
+
+   -0.6356
+   -0.5536
+    0.4491
+    0.2965
+
+
+V2 =
+
+   -0.7591
+    0.3360
+   -0.4122
+   -0.3755
+
+
+V3 =
+
+    0.8642
+   -0.2357
+    0.3143
+    0.3143
+
+
+V4 =
+
+   -0.0000
+   -0.6396
+    0.6396
+    0.4264
+
+
+TB =
+
+    4.0000   -0.0000   -0.0000    0.0000
+         0    4.0000   -0.0000    0.0000
+    0.0000    0.0000    5.0000    0.0000
+   -0.0000    0.0000    0.0000    2.0000
+
+</pre><p>B= {V1,V2,V3,V4}</p><h2 id="6">Problem #4:</h2><pre class="codeinput">Q = [0.90   0.01    0.09;
+     0.01   0.90    0.01;
+     0.09   0.09    0.90;];
+
+<span class="keyword">for</span> k=0:10:100
+    Q.^k
+<span class="keyword">end</span>
+</pre><pre class="codeoutput">
+ans =
+
+     1     1     1
+     1     1     1
+     1     1     1
+
+
+ans =
+
+    0.3487    0.0000    0.0000
+    0.0000    0.3487    0.0000
+    0.0000    0.0000    0.3487
+
+
+ans =
+
+    0.1216    0.0000    0.0000
+    0.0000    0.1216    0.0000
+    0.0000    0.0000    0.1216
+
+
+ans =
+
+    0.0424    0.0000    0.0000
+    0.0000    0.0424    0.0000
+    0.0000    0.0000    0.0424
+
+
+ans =
+
+    0.0148    0.0000    0.0000
+    0.0000    0.0148    0.0000
+    0.0000    0.0000    0.0148
+
+
+ans =
+
+    0.0052    0.0000    0.0000
+    0.0000    0.0052    0.0000
+    0.0000    0.0000    0.0052
+
+
+ans =
+
+    0.0018    0.0000    0.0000
+    0.0000    0.0018    0.0000
+    0.0000    0.0000    0.0018
+
+
+ans =
+
+   1.0e-03 *
+
+    0.6266    0.0000    0.0000
+    0.0000    0.6266    0.0000
+    0.0000    0.0000    0.6266
+
+
+ans =
+
+   1.0e-03 *
+
+    0.2185    0.0000    0.0000
+    0.0000    0.2185    0.0000
+    0.0000    0.0000    0.2185
+
+
+ans =
+
+   1.0e-04 *
+
+    0.7618    0.0000    0.0000
+    0.0000    0.7618    0.0000
+    0.0000    0.0000    0.7618
+
+
+ans =
+
+   1.0e-04 *
+
+    0.2656    0.0000    0.0000
+    0.0000    0.2656    0.0000
+    0.0000    0.0000    0.2656
+
+</pre><p>The values in the diagonal of Q become very small</p><p>x_k+1 = Qx_k</p><p>x_k+2 = Qx_k+1 = QQx_k</p><p>x_k+n = (Q^n)(x_k)</p><p>as k,n go to infinity, Q^n goes to zero</p><p>so x_k+n goes to the zero vector</p><pre class="codeinput">[V D] = eig(Q)
+
+p = V(:,1)
+Q*p
+</pre><pre class="codeoutput">
+V =
+
+   -0.6701   -0.7071    0.7071
+   -0.1399   -0.0000   -0.7071
+   -0.7290    0.7071    0.0000
+
+
+D =
+
+    1.0000         0         0
+         0    0.8100         0
+         0         0    0.8900
+
+
+p =
+
+   -0.6701
+   -0.1399
+   -0.7290
+
+
+ans =
+
+   -0.6701
+   -0.1399
+   -0.7290
+
+</pre><h2 id="13">Problem #5:</h2><pre class="codeinput">figure(1)
+hold <span class="string">on</span>
+
+A = [1.1    0.2;
+     0.6    0.8;];
+
+x = [1; -4];
+T=x;
+<span class="keyword">for</span> j=1:15
+    x=A*x;
+    T=[T x];
+<span class="keyword">end</span>
+plot(T(1,:),T(2,:),<span class="string">'or'</span>), grid
+
+x = [-1; 4];
+T=x;
+<span class="keyword">for</span> j=1:10
+    x=A*x;
+    T=[T x];
+<span class="keyword">end</span>
+plot(T(1,:),T(2,:),<span class="string">'*g'</span>), grid
+
+x = [2; -5];
+T=x;
+<span class="keyword">for</span> j=1:10
+    x=A*x;
+    T=[T x];
+<span class="keyword">end</span>
+plot(T(1,:),T(2,:),<span class="string">'+b'</span>), grid
+
+x = [-2; 5];
+T=x;
+<span class="keyword">for</span> j=1:10
+    x=A*x;
+    T=[T x];
+<span class="keyword">end</span>
+plot(T(1,:),T(2,:),<span class="string">'ob'</span>), grid
+</pre><img vspace="5" hspace="5" src="project5_01.png" alt=""> <p>The center of the graph is a saddle point</p><pre class="codeinput">[V D] = eig(A)
+</pre><pre class="codeoutput">
+V =
+
+    0.6603   -0.3545
+    0.7510    0.9350
+
+
+D =
+
+    1.3275         0
+         0    0.5725
+
+</pre><p>The first eigenvalue is &gt; 1 but the second is &lt; 1. This confirms the initial guess.</p><h2 id="16">Problem #6:</h2><pre class="codeinput">figure(2)
+hold <span class="string">on</span>
+
+A = [0.8    0.5;
+     -.1    1.0;];
+
+y = [1  -1  2  -2;
+    -4   4 -5   5;];
+
+c = [<span class="string">'or'</span>, <span class="string">'*g'</span>, <span class="string">'+b'</span>, <span class="string">'ob'</span>];
+
+<span class="keyword">for</span> i=1:4
+    x = y(:,1);
+    T = x;
+    <span class="keyword">for</span> j=1:50
+        x = A*x;
+        T = [T x];
+    <span class="keyword">end</span>
+    plot(T(1,:),T(2,:),c(i)), grid
+<span class="keyword">end</span>
+</pre><img vspace="5" hspace="5" src="project5_02.png" alt=""> <p>The center of the graph is an attractor</p><pre class="codeinput">[V D] = eig(A)
+
+abs_lam_1 = sqrt(real(D(1,1))^2 + imag(D(1,1))^2)
+abs_lam_2 = sqrt(real(D(2,2))^2 + imag(D(2,2))^2)
+</pre><pre class="codeoutput">
+V =
+
+   0.9129 + 0.0000i   0.9129 + 0.0000i
+   0.1826 + 0.3651i   0.1826 - 0.3651i
+
+
+D =
+
+   0.9000 + 0.2000i   0.0000 + 0.0000i
+   0.0000 + 0.0000i   0.9000 - 0.2000i
+
+
+abs_lam_1 =
+
+    0.9220
+
+
+abs_lam_2 =
+
+    0.9220
+
+</pre><p>Both abs_lam_1 and abs_lam_2 are &lt; 1, so the origin is an attractor</p><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2018b</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%% Benjamin Stutzke and Amelia Becher: Math 461, Section 0121, December 9th 2019
+%% Problem #1: 
+A= randi([1,10],6,6);
+polynomial=poly(A)
+function_roots= roots(poly(A))
+product=prod(function_roots)
+determinant=det(A)
+Check_1= max(max(abs(determinant-product)))
+%%
+% Since the check is very close to zero, we can say that the roots of the
+% characteristic polynomial of A and the determinant of A are the same. 
+
+%% Problem #2:
+A=[-6,4,0,9;-3,0,1,6;-1,-2,1,0;-4,4,0,7];
+B=eig(A);
+E1=null(A-B(1)*eye(4));
+E2=null(A-B(2)*eye(4));
+Emult=null(A-B(3)*eye(4));
+E3=Emult(:,1);
+E4=Emult(:,2);
+P=[E1,E2,E3,E4]
+D=inv(P)*A*P
+Check_2= max(max(abs(P*D*inv(P)-A))) 
+%% Problem #3:
+T=[15,-66,-44,-33;0,13,21,-15;1,-15,-21,12;2,-18,-22,8];
+G=eig(T);
+Vmult=null((T-G(2)*eye(4)));
+V1=Vmult(:,1)
+V2=Vmult(:,2)
+V3=null((T-G(1)*eye(4)))
+V4=null((T-G(3)*eye(4)))
+P=[V1,V2,V3,V4];
+TB=inv(P)*T*P
+%%
+% B= {V1,V2,V3,V4}
+
+%% Problem #4:
+Q = [0.90   0.01    0.09;
+     0.01   0.90    0.01;
+     0.09   0.09    0.90;];
+ 
+for k=0:10:100
+    Q.^k
+end
+
+%% 
+% The values in the diagonal of Q become very small
+
+%%
+% x_k+1 = Qx_k
+%%
+% x_k+2 = Qx_k+1 = QQx_k
+%%
+% x_k+n = (Q^n)(x_k)
+%%
+% as k,n go to infinity, Q^n goes to zero
+%%
+% so x_k+n goes to the zero vector
+
+[V D] = eig(Q)
+
+p = V(:,1)
+Q*p
+
+%% Problem #5:
+figure(1)
+hold on
+
+A = [1.1    0.2;
+     0.6    0.8;];
+
+x = [1; -4];
+T=x;
+for j=1:15
+    x=A*x;
+    T=[T x];
+end
+plot(T(1,:),T(2,:),'or'), grid
+
+x = [-1; 4];
+T=x;
+for j=1:10
+    x=A*x;
+    T=[T x];
+end
+plot(T(1,:),T(2,:),'*g'), grid
+
+x = [2; -5];
+T=x;
+for j=1:10
+    x=A*x;
+    T=[T x];
+end
+plot(T(1,:),T(2,:),'+b'), grid
+
+x = [-2; 5];
+T=x;
+for j=1:10
+    x=A*x;
+    T=[T x];
+end
+plot(T(1,:),T(2,:),'ob'), grid
+
+%%
+% The center of the graph is a saddle point
+
+[V D] = eig(A)
+
+%%
+% The first eigenvalue is > 1 but the second is < 1.
+% This confirms the initial guess.
+
+%% Problem #6:
+figure(2)
+hold on
+
+A = [0.8    0.5;
+     -.1    1.0;];
+ 
+y = [1  -1  2  -2;
+    -4   4 -5   5;];
+
+c = ['or', '*g', '+b', 'ob'];
+
+for i=1:4
+    x = y(:,1);
+    T = x;
+    for j=1:50
+        x = A*x;
+        T = [T x];
+    end
+    plot(T(1,:),T(2,:),c(i)), grid
+end
+
+%%
+% The center of the graph is an attractor
+
+[V D] = eig(A)
+
+abs_lam_1 = sqrt(real(D(1,1))^2 + imag(D(1,1))^2)
+abs_lam_2 = sqrt(real(D(2,2))^2 + imag(D(2,2))^2)
+
+%%
+% Both abs_lam_1 and abs_lam_2 are < 1, so the origin is an attractor
+##### SOURCE END #####
+--></body></html>

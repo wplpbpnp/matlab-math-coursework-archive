@@ -1,0 +1,397 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>hw2</title><meta name="generator" content="MATLAB 9.7"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2020-05-10"><meta name="DC.source" content="hw2.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h2>Contents</h2><div><ul><li><a href="#2">Problem 1a</a></li><li><a href="#3">Problem 1b</a></li><li><a href="#4">Problem 2a</a></li><li><a href="#5">Problem 2b</a></li><li><a href="#6">Problem 3a</a></li><li><a href="#7">Problem 3b</a></li><li><a href="#8">Problem 4a</a></li><li><a href="#10">Problem 4b</a></li><li><a href="#11">Problem 4c-d.</a></li><li><a href="#12">Problen 4e</a></li><li><a href="#13">Problem 4f</a></li><li><a href="#14">Problem 5</a></li><li><a href="#15">Problem 6a</a></li><li><a href="#16">Problem 6b</a></li></ul></div><pre class="codeinput"><span class="comment">% Jason Kim, Ben Stutzke</span>
+<span class="comment">% Math 246 Spring 2020 Matlab Project 2</span>
+</pre><h2 id="2">Problem 1a</h2><pre class="codeinput">syms <span class="string">t</span>
+f = sqrt(t);
+laplace(f)
+</pre><pre class="codeoutput"> 
+ans =
+ 
+pi^(1/2)/(2*s^(3/2))
+ 
+</pre><h2 id="3">Problem 1b</h2><pre class="codeinput">f = t*exp(3*t)*sin(2*t);
+laplace(f)
+</pre><pre class="codeoutput"> 
+ans =
+ 
+(2*(2*s - 6))/((s - 3)^2 + 4)^2
+ 
+</pre><h2 id="4">Problem 2a</h2><pre class="codeinput">clear <span class="string">all</span>
+syms <span class="string">s</span>;
+ilaplace((8*s^2-4*s+12)/(s*(s^2+4)))
+</pre><pre class="codeoutput"> 
+ans =
+ 
+5*cos(2*t) - 2*sin(2*t) + 3
+ 
+</pre><h2 id="5">Problem 2b</h2><pre class="codeinput">clear <span class="string">all</span>
+syms <span class="string">s</span>
+ilaplace(((s-2)*exp(-s))/(s^2-4*s+3))
+</pre><pre class="codeoutput"> 
+ans =
+ 
+2*heaviside(t - 1)*(exp(t - 1)/2 - exp(3*t - 3)/2) - heaviside(t - 1)*(exp(t - 1)/2 - (3*exp(3*t - 3))/2)
+ 
+</pre><h2 id="6">Problem 3a</h2><pre class="codeinput">clear <span class="string">all</span>
+a = [-3,0,2;1,-1,0;-2,-1,0];
+[V,D]=eig(a)
+</pre><pre class="codeoutput">
+V =
+
+  -0.4714 + 0.3333i  -0.4714 - 0.3333i   0.6667 + 0.0000i
+   0.2357 + 0.3333i   0.2357 - 0.3333i  -0.6667 + 0.0000i
+  -0.7071 + 0.0000i  -0.7071 + 0.0000i   0.3333 + 0.0000i
+
+
+D =
+
+  -1.0000 + 1.4142i   0.0000 + 0.0000i   0.0000 + 0.0000i
+   0.0000 + 0.0000i  -1.0000 - 1.4142i   0.0000 + 0.0000i
+   0.0000 + 0.0000i   0.0000 + 0.0000i  -2.0000 + 0.0000i
+
+</pre><h2 id="7">Problem 3b</h2><pre class="codeinput">clear <span class="string">all</span>
+syms <span class="string">t</span>;
+a = [1,1,1;2,1,-1;0,-1,1];
+expm(a*t)
+</pre><pre class="codeoutput"> 
+ans =
+ 
+[                        exp(-t)/3 + (2*exp(2*t))/3,                          exp(2*t)/3 - exp(-t)/3,                          exp(2*t)/3 - exp(-t)/3]
+[ (4*exp(2*t))/9 - (4*exp(-t))/9 + (2*t*exp(2*t))/3, (4*exp(-t))/9 + (5*exp(2*t))/9 + (t*exp(2*t))/3, (4*exp(-t))/9 - (4*exp(2*t))/9 + (t*exp(2*t))/3]
+[ (2*exp(2*t))/9 - (2*exp(-t))/9 - (2*t*exp(2*t))/3, (2*exp(-t))/9 - (2*exp(2*t))/9 - (t*exp(2*t))/3, (2*exp(-t))/9 + (7*exp(2*t))/9 - (t*exp(2*t))/3]
+ 
+</pre><h2 id="8">Problem 4a</h2><pre class="codeinput">syms <span class="string">x</span> <span class="string">y</span>
+eqn1 = (1 - y)*(2*x - y) == 0;
+eqn2 = (2 + x)*(x - 2*y) == 0;
+eqns = [eqn1 eqn2];
+vars = [x y];
+sln = solve(eqns, vars);
+X = sln.x
+Y = sln.y
+</pre><pre class="codeoutput"> 
+X =
+ 
+  0
+ -2
+  2
+ -2
+ 
+ 
+Y =
+ 
+  0
+  1
+  1
+ -4
+ 
+</pre><p>The stationary solutions are (0,0) (-2, 1) (2, 1) and (-2, -4)</p><h2 id="10">Problem 4b</h2><pre class="codeinput">eq1 = (1 - y)*(2*x - y);
+eq2 = (2 + x)*(x - 2*y);
+eqs = [eq1 eq2];
+J = jacobian(eqs, vars)
+</pre><pre class="codeoutput"> 
+J =
+ 
+[       2 - 2*y, 2*y - 2*x - 1]
+[ 2*x - 2*y + 2,     - 2*x - 4]
+ 
+</pre><h2 id="11">Problem 4c-d.</h2><pre class="codeinput"><span class="keyword">for</span> i=1:1:length(sln.x)
+    A = subs(subs(J,x,sln.x(i)), y, sln.y(i))
+    lambas = eig(A)
+<span class="keyword">end</span>
+</pre><pre class="codeoutput"> 
+A =
+ 
+[ 2, -1]
+[ 2, -4]
+ 
+ 
+lambas =
+ 
+ - 7^(1/2) - 1
+   7^(1/2) - 1
+ 
+ 
+A =
+ 
+[  0, 5]
+[ -4, 0]
+ 
+ 
+lambas =
+ 
+ -20^(1/2)*1i
+  20^(1/2)*1i
+ 
+ 
+A =
+ 
+[ 0, -3]
+[ 4, -8]
+ 
+ 
+lambas =
+ 
+ -6
+ -2
+ 
+ 
+A =
+ 
+[ 10, -5]
+[  6,  0]
+ 
+ 
+lambas =
+ 
+ 5 - 5^(1/2)*1i
+ 5 + 5^(1/2)*1i
+ 
+</pre><h2 id="12">Problen 4e</h2><p>Point (0,0) is a saddle, unstable, not repelling</p><p>Point (-2, 1) is a clockwise spiral source, unstable, repelling</p><p>Point (2, 1) is a nodal sink, stable, attracting</p><p>Point (-2, -4) is a counterclockwise spiral source, unstable, repelling</p><h2 id="13">Problem 4f</h2><pre class="codeinput">[u v] = meshgrid(-4:0.1:4, -5:0.1:2);
+du = (1 - v).*(2.*u - v);
+dv = (2 + u).*(u - 2.*v);
+r = ( du.^2 + dv.^2 ).^0.5;
+px = du./r;
+py = dv./r;
+quiver(u,v,px,py);
+</pre><img vspace="5" hspace="5" src="hw2_01.png" alt=""> <h2 id="14">Problem 5</h2><pre class="codeinput">clear <span class="string">all</span>
+syms <span class="string">t</span>;
+psi=[2*exp(-2*t),-exp(-t)*sqrt(2)*sin(sqrt(2)*t),exp(-t)*sqrt(2)*cos(sqrt(2)*t);<span class="keyword">...</span>
+    -2*exp(-2*t),exp(-t)*cos(sqrt(2)*t),exp(-t)*sin(sqrt(2)*t);<span class="keyword">...</span>
+    exp(-2*t),-exp(-t)*sqrt(2)*sin(sqrt(2)*t)-exp(-t)*cos(sqrt(2)*t),-exp(-t)*sin(sqrt(2)*t)+exp(-t)*sqrt(2)*cos(sqrt(2)*t)];
+deriv = diff(psi,t);
+inverse = inv(psi);
+simplify(deriv*inverse)
+</pre><pre class="codeoutput"> 
+ans =
+ 
+[ -3,  0, 2]
+[  1, -1, 0]
+[ -2, -1, 0]
+ 
+</pre><h2 id="15">Problem 6a</h2><pre class="codeinput">syms <span class="string">x1(t)</span> <span class="string">x2(t)</span> <span class="string">x3(t)</span>
+A = [1  -1   4;
+     3   2  -1;
+     2   1  -1];
+X = [x1; x2; x3];
+odes = diff(X) == A*X;
+[x1sol, x2sol, x3sol] = dsolve(odes);
+x1sol = simplify(x1sol)
+x2sol = simplify(x2sol)
+x3sol = simplify(x3sol)
+</pre><pre class="codeoutput"> 
+x1sol =
+ 
+C2*exp(3*t) - C1*exp(-2*t) - C3*exp(t)
+ 
+ 
+x2sol =
+ 
+4*C3*exp(t) + C1*exp(-2*t) + 2*C2*exp(3*t)
+ 
+ 
+x3sol =
+ 
+C3*exp(t) + C1*exp(-2*t) + C2*exp(3*t)
+ 
+</pre><h2 id="16">Problem 6b</h2><pre class="codeinput">A = [1  1   2;
+     0  2   2;
+     -1 1   3];
+C = X(0) == [2;0;1];
+odes = diff(X) == A*X;
+[x1sol, x2sol, x3sol] = dsolve(odes, C);
+x1sol = simplify(x1sol)
+x2sol = simplify(x2sol)
+x3sol = simplify(x3sol)
+</pre><pre class="codeoutput"> 
+x1sol =
+ 
+2*exp(2*t)
+ 
+ 
+x2sol =
+ 
+2*exp(t)*(exp(t) - 1)
+ 
+ 
+x3sol =
+ 
+exp(t)
+ 
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2019b</a><br></p></div><!--
+##### SOURCE BEGIN #####
+% Jason Kim, Ben Stutzke
+% Math 246 Spring 2020 Matlab Project 2
+
+%% Problem 1a
+syms t
+f = sqrt(t);
+laplace(f)
+%% Problem 1b
+f = t*exp(3*t)*sin(2*t);
+laplace(f)
+
+%% Problem 2a
+clear all
+syms s;
+ilaplace((8*s^2-4*s+12)/(s*(s^2+4)))
+
+%% Problem 2b
+clear all
+syms s
+ilaplace(((s-2)*exp(-s))/(s^2-4*s+3))
+
+%% Problem 3a
+clear all
+a = [-3,0,2;1,-1,0;-2,-1,0];
+[V,D]=eig(a)
+
+%% Problem 3b
+clear all
+syms t;
+a = [1,1,1;2,1,-1;0,-1,1];
+expm(a*t)
+
+%% Problem 4a
+syms x y
+eqn1 = (1 - y)*(2*x - y) == 0;
+eqn2 = (2 + x)*(x - 2*y) == 0;
+eqns = [eqn1 eqn2];
+vars = [x y];
+sln = solve(eqns, vars);
+X = sln.x
+Y = sln.y
+
+%% 
+% The stationary solutions are (0,0) (-2, 1) (2, 1) and (-2, -4)
+
+%% Problem 4b
+eq1 = (1 - y)*(2*x - y);
+eq2 = (2 + x)*(x - 2*y);
+eqs = [eq1 eq2];
+J = jacobian(eqs, vars)
+
+%% Problem 4c-d.
+for i=1:1:length(sln.x)
+    A = subs(subs(J,x,sln.x(i)), y, sln.y(i))
+    lambas = eig(A)
+end
+
+%% Problen 4e
+% Point (0,0) is a saddle, unstable, not repelling
+%
+% Point (-2, 1) is a clockwise spiral source, unstable, repelling
+%
+% Point (2, 1) is a nodal sink, stable, attracting
+%
+% Point (-2, -4) is a counterclockwise spiral source, unstable, repelling
+
+%% Problem 4f
+[u v] = meshgrid(-4:0.1:4, -5:0.1:2);
+du = (1 - v).*(2.*u - v);
+dv = (2 + u).*(u - 2.*v);
+r = ( du.^2 + dv.^2 ).^0.5;
+px = du./r;
+py = dv./r;
+quiver(u,v,px,py);
+
+%% Problem 5
+clear all
+syms t;
+psi=[2*exp(-2*t),-exp(-t)*sqrt(2)*sin(sqrt(2)*t),exp(-t)*sqrt(2)*cos(sqrt(2)*t);...
+    -2*exp(-2*t),exp(-t)*cos(sqrt(2)*t),exp(-t)*sin(sqrt(2)*t);...
+    exp(-2*t),-exp(-t)*sqrt(2)*sin(sqrt(2)*t)-exp(-t)*cos(sqrt(2)*t),-exp(-t)*sin(sqrt(2)*t)+exp(-t)*sqrt(2)*cos(sqrt(2)*t)];
+deriv = diff(psi,t);
+inverse = inv(psi);
+simplify(deriv*inverse)
+
+%% Problem 6a
+syms x1(t) x2(t) x3(t)
+A = [1  -1   4;
+     3   2  -1;
+     2   1  -1];
+X = [x1; x2; x3];
+odes = diff(X) == A*X;
+[x1sol, x2sol, x3sol] = dsolve(odes);
+x1sol = simplify(x1sol)
+x2sol = simplify(x2sol)
+x3sol = simplify(x3sol)
+
+%% Problem 6b
+A = [1  1   2;
+     0  2   2;
+     -1 1   3];
+C = X(0) == [2;0;1];
+odes = diff(X) == A*X;
+[x1sol, x2sol, x3sol] = dsolve(odes, C);
+x1sol = simplify(x1sol)
+x2sol = simplify(x2sol)
+x3sol = simplify(x3sol)
+##### SOURCE END #####
+--></body></html>

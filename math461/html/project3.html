@@ -1,0 +1,361 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>Benjamin Stutzke and Amelia Becher: Math 461, Section 0121, October 28th 2019</title><meta name="generator" content="MATLAB 9.5"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2019-10-28"><meta name="DC.source" content="project3.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h1>Benjamin Stutzke and Amelia Becher: Math 461, Section 0121, October 28th 2019</h1><!--introduction--><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#1">Problem #1:</a></li><li><a href="#4">Problem #2:</a></li><li><a href="#10">Problem #3:</a></li><li><a href="#13">Problem #4</a></li><li><a href="#14">Problem #5</a></li></ul></div><h2 id="1">Problem #1:</h2><pre class="codeinput">w=[1;1;-1;-3];
+A=[7,6,-4,1;-5,-1,0,-2;9,-11,7,-3;19,-9,7,1];
+B=rref(A);
+C=[A(:,1),A(:,2),A(:,3),w];
+D=rref(C)
+</pre><pre class="codeoutput">
+D =
+
+    1.0000         0         0    0.0105
+         0    1.0000         0   -1.0526
+         0         0    1.0000   -1.8105
+         0         0         0         0
+
+</pre><p>The reduced row echelon form of the augmented matrix (with the column space of A and w) has a single solution, suggesting that w is in the column space of A.</p><pre class="codeinput">F=[null(A),w];
+G=rref(F)
+</pre><pre class="codeoutput">
+G =
+
+     1     0
+     0     1
+     0     0
+     0     0
+
+</pre><p>The reduced row echelon form of the augmented matrix (with the null space of A and w) is inconsistent, suggesting that w is not in the null space of A.</p><h2 id="4">Problem #2:</h2><pre class="codeinput">A=randi([1,10],6,3)*randi([1,10],3,8);
+rref(A)
+</pre><pre class="codeoutput">
+ans =
+
+  Columns 1 through 7
+
+    1.0000         0         0    2.6250   10.3750    6.0000    6.7500
+         0    1.0000         0   -0.2500   -5.7500   -2.0000   -2.5000
+         0         0    1.0000   -1.1875   -4.8125   -3.5000   -3.6250
+         0         0         0         0         0         0         0
+         0         0         0         0         0         0         0
+         0         0         0         0         0         0         0
+
+  Column 8
+
+    8.1250
+   -3.2500
+   -4.4375
+         0
+         0
+         0
+
+</pre><p>The reduced row echelon form of A has 3 pivot columns, and thus it does indeed have a rank of 3.</p><pre class="codeinput">N = null(A)
+A*N
+</pre><pre class="codeoutput">
+N =
+
+    0.8660    0.0386   -0.0220   -0.0114    0.0145
+   -0.1723    0.0731    0.8088   -0.2138    0.0958
+   -0.3713   -0.3388   -0.0968    0.0827   -0.3857
+   -0.2802    0.4131   -0.4966   -0.1603    0.4510
+   -0.0307    0.3253    0.2298   -0.1560    0.1087
+    0.0195    0.2686   -0.1320   -0.1914   -0.7591
+   -0.0345   -0.0296    0.0886    0.8680    0.0757
+    0.0374   -0.7273   -0.1064   -0.3275    0.2114
+
+
+ans =
+
+   1.0e-13 *
+
+   -0.0142   -0.0178   -0.1388    0.2376    0.0339
+   -0.1515    0.0355   -0.2465    0.3242    0.1410
+   -0.0100    0.0711   -0.2442    0.2931    0.1044
+   -0.1520    0.0977   -0.1293    0.2298    0.0780
+    0.0057   -0.0444   -0.1915    0.3186    0.1446
+   -0.0352   -0.0178   -0.0366    0.1577    0.0805
+
+</pre><p>Since the result of the matrix A being multiplied by null(A) is very close to zero, we can say that A*null(A)=0 and thus the vectors calculated by Matlab are indeed in the null space.</p><pre class="codeinput">rref(N)
+</pre><pre class="codeoutput">
+ans =
+
+     1     0     0     0     0
+     0     1     0     0     0
+     0     0     1     0     0
+     0     0     0     1     0
+     0     0     0     0     1
+     0     0     0     0     0
+     0     0     0     0     0
+     0     0     0     0     0
+
+</pre><p>Given that this result has a pivot in every column, these vectors are linearly independent.</p><p>Since A*N=0, N is the basis of the null space of A. The null space is equal to the span of its basis, thus the vectors in N must span the null space.</p><h2 id="10">Problem #3:</h2><pre class="codeinput">A=[12,-7,11,-9,5;-9,4,-8,7,-3;-6,11,-7,3,-9;4,-6,10,-5,12];
+rref(A)
+</pre><pre class="codeoutput">
+ans =
+
+    1.0000         0         0   -0.4762         0
+         0    1.0000         0   -0.2976         0
+         0         0    1.0000   -0.4881         0
+         0         0         0         0    1.0000
+
+</pre><p>Because the reduced row echelon form of A has four pivot columns, it has a rank of 4 and thus spans R4.</p><pre class="codeinput">A2=[12,-7,11,5;-9,4,-8,-3;-6,11,-7,-9;4,-6,10,12];
+rref(A2)
+</pre><pre class="codeoutput">
+ans =
+
+     1     0     0     0
+     0     1     0     0
+     0     0     1     0
+     0     0     0     1
+
+</pre><p>The fourth column of the matrix can be deleted while still having the remaining columns span R4.</p><h2 id="13">Problem #4</h2><pre class="codeinput">A = [8 4 -1 6 -1;
+    9 5 -4 8 4;
+    -3 1 -9 4 11;
+    -6 -4 6 -7 -8;
+    0 4 -7 10 -7;];
+
+[B, pivots] = rref(A);
+basis = A(:, pivots)
+</pre><pre class="codeoutput">
+basis =
+
+     8     4    -1
+     9     5    -4
+    -3     1    -9
+    -6    -4     6
+     0     4    -7
+
+</pre><h2 id="14">Problem #5</h2><pre class="codeinput">A = rand(4, 2)*rand(2, 4);
+fprintf(<span class="string">"The rank of A is: %d\n"</span>, rank(A));
+
+b = rand(4, 1);
+
+<span class="keyword">if</span>(rank([A b]) == rank(A))
+    fprintf(<span class="string">"System is consistent.\n"</span>);
+<span class="keyword">else</span>
+    fprintf(<span class="string">"System is inconsistent.\n"</span>);
+
+    x = lsqminnorm(A, b);
+
+    fprintf(<span class="string">"The least squares solution is unique because n = 4 &gt;= rank(A)\n"</span>);
+
+    error_v = b - (A*x);
+
+    [B, pivots] = rref(A);
+    col_space = A(:, pivots);
+    [m, n] = size(col_space);
+
+    <span class="keyword">for</span> i=1:n
+        dot(error_v, col_space(:, n))
+    <span class="keyword">end</span>
+
+    fprintf(<span class="string">"The dot products are all around 0, so the error vector is perpedicular to the column space of A\n"</span>);
+
+    error = norm(error_v)
+
+    <span class="keyword">for</span> i=1:10
+        x = rand(4, 1);
+        <span class="keyword">if</span>(norm(b - (A*x)) &gt; error)
+            fprintf(<span class="string">"Larger\n"</span>);
+        <span class="keyword">else</span>
+            fprintf(<span class="string">"Smaller\n"</span>);
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+</pre><pre class="codeoutput">The rank of A is: 2
+System is inconsistent.
+The least squares solution is unique because n = 4 &gt;= rank(A)
+
+ans =
+
+   1.5613e-16
+
+
+ans =
+
+   1.5613e-16
+
+The dot products are all around 0, so the error vector is perpedicular to the column space of A
+
+error =
+
+    0.6080
+
+Larger
+Larger
+Larger
+Larger
+Larger
+Larger
+Larger
+Larger
+Larger
+Larger
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2018b</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%% Benjamin Stutzke and Amelia Becher: Math 461, Section 0121, October 28th 2019
+%% Problem #1:
+w=[1;1;-1;-3];
+A=[7,6,-4,1;-5,-1,0,-2;9,-11,7,-3;19,-9,7,1];
+B=rref(A);
+C=[A(:,1),A(:,2),A(:,3),w];
+D=rref(C)
+%% 
+% The reduced row echelon form of the augmented matrix (with the column
+% space of A and w) has a single solution, suggesting that w is in the column
+% space of A. 
+F=[null(A),w];
+G=rref(F)
+%%
+% The reduced row echelon form of the augmented matrix (with the null space
+% of A and w) is inconsistent, suggesting that w is not in the null space
+% of A.
+
+%% Problem #2:
+A=randi([1,10],6,3)*randi([1,10],3,8);
+rref(A)
+%%
+% The reduced row echelon form of A has 3 pivot columns, and thus it does
+% indeed have a rank of 3. 
+%%
+N = null(A)
+A*N
+%%
+% Since the result of the matrix A being multiplied by null(A) is very
+% close to zero, we can say that A*null(A)=0 and thus the vectors calculated by Matlab are
+% indeed in the null space. 
+rref(N)
+%%
+% Given that this result has a pivot in every column, these vectors are
+% linearly independent. 
+
+%% 
+% Since A*N=0, N is the basis of the null space of A. The null space is 
+% equal to the span of its basis, thus the vectors in N must span the null space. 
+
+%% Problem #3:
+A=[12,-7,11,-9,5;-9,4,-8,7,-3;-6,11,-7,3,-9;4,-6,10,-5,12];
+rref(A)
+%%
+% Because the reduced row echelon form of A has four pivot columns, it has
+% a rank of 4 and thus spans R4.
+A2=[12,-7,11,5;-9,4,-8,-3;-6,11,-7,-9;4,-6,10,12];
+rref(A2)
+%%
+% The fourth column of the matrix can be deleted while still having the
+% remaining columns span R4.
+
+%% Problem #4
+A = [8 4 -1 6 -1;
+    9 5 -4 8 4;
+    -3 1 -9 4 11;
+    -6 -4 6 -7 -8;
+    0 4 -7 10 -7;];
+
+[B, pivots] = rref(A);
+basis = A(:, pivots)
+
+%% Problem #5
+A = rand(4, 2)*rand(2, 4);
+fprintf("The rank of A is: %d\n", rank(A));
+
+b = rand(4, 1);
+
+if(rank([A b]) == rank(A))
+    fprintf("System is consistent.\n");
+else
+    fprintf("System is inconsistent.\n");
+    
+    x = lsqminnorm(A, b);
+    
+    fprintf("The least squares solution is unique because n = 4 >= rank(A)\n");
+    
+    error_v = b - (A*x);
+    
+    [B, pivots] = rref(A);
+    col_space = A(:, pivots);
+    [m, n] = size(col_space);
+    
+    for i=1:n
+        dot(error_v, col_space(:, n))
+    end
+    
+    fprintf("The dot products are all around 0, so the error vector is perpedicular to the column space of A\n");
+    
+    error = norm(error_v)
+    
+    for i=1:10
+        x = rand(4, 1);
+        if(norm(b - (A*x)) > error)
+            fprintf("Larger\n");
+        else
+            fprintf("Smaller\n");
+        end
+    end
+end
+
+##### SOURCE END #####
+--></body></html>
